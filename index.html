@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civil Rights Movement | Un-Essay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;800;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+HOW TO EDIT THIS SITE (read me first!)
+
+1. Scroll down to the <script> section and find "const SITE = { ... }".
+   EVERYTHING on the website comes from that one block. You only
+   change the text inside the quotation marks.
+
+2. To add a picture:
+   - Make a folder called "images" next to this index.html file.
+   - Put your picture in it (example: images/bus-boycott.jpg).
+   - In SITE, set  image: "images/bus-boycott.jpg"
+   - Fill in alt (describes the picture for screen readers),
+     caption (what it shows), and credit (where it came from).
+
+3. To add another item (event, block, card): copy one whole { ... },
+   block, paste it right after, and edit it. To remove one, delete its
+   whole { ... }, block.
+
+4. Keep every line's quotation marks and commas. If the site goes
+   blank, a quote or comma is usually missing.
+
+All words, dates, and numbers on the finished site should be YOUR OWN
+research and writing, checked against your sources.
+=====================================================================
+-->
+
+<style>
+  :root{
+    --ink:#14181f; --ink-soft:#3a4250; --paper:#f4f5f1; --white:#fff;
+    --sign:#f2c230; --blue:#1f3a5f; --brick:#a3342a; --line:#d6d9d2;
+    --radius:6px;
+    --head:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+  .site-header{background:var(--ink);color:var(--white);position:sticky;top:0;z-index:20;border-bottom:6px solid var(--sign)}
+  .header-inner{max-width:1100px;margin:0 auto;padding:.75rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.5rem 1.5rem}
+  .brand{font-family:var(--head);font-weight:900;font-size:1.15rem;color:var(--white);text-decoration:none}
+  .tabs{display:flex;flex-wrap:wrap;gap:.25rem}
+  .tab{font-family:var(--head);font-weight:500;font-size:.95rem;background:none;border:0;color:#cfd4dc;cursor:pointer;padding:.5rem .8rem;border-radius:var(--radius)}
+  .tab:hover{color:var(--white);background:#232a35}
+  .tab[aria-selected="true"]{background:var(--sign);color:var(--ink);font-weight:800}
+  .tab:focus-visible{outline-color:var(--white)}
+
+  main{max-width:1100px;margin:0 auto;padding:0 1.25rem 4rem}
+  .panel{display:none;padding-top:2.5rem}
+  .panel.active{display:block}
+
+  h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .6em}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900}
+  h3{font-size:1.35rem;font-weight:800}
+  .lede{font-size:1.25rem;color:var(--ink-soft);max-width:62ch}
+  p{max-width:68ch}
+  .focus{display:inline-block;font-family:var(--head);font-weight:800;font-size:.95rem;background:var(--ink);color:var(--white);padding:.2rem .65rem;border-radius:3px;margin-bottom:.8rem}
+
+  /* Home */
+  .sign{background:var(--sign);color:var(--ink);padding:clamp(1.75rem,5vw,3.5rem);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);margin:.5rem 10px 2.5rem 0}
+  .sign h1{font-size:clamp(2.2rem,6.5vw,4.6rem);font-weight:900;margin:0 0 .35em;letter-spacing:-.02em}
+  .sign .subtitle{font-family:var(--head);font-weight:500;font-size:1.2rem;margin:0 0 1.5rem;max-width:44ch}
+  .thesis{background:var(--white);border:3px solid var(--ink);padding:1rem 1.25rem;font-size:1.15rem;max-width:62ch;margin:0}
+  .thesis strong{font-family:var(--head);font-weight:800}
+  .sign.has-photo{background-color:var(--ink);background-size:cover;background-position:center;color:var(--white);position:relative}
+  .sign.has-photo .subtitle{color:var(--white)}
+  .hero-credit{position:absolute;right:.9rem;bottom:.5rem;margin:0;font-size:.8rem;font-style:italic;color:#e8ebf0;max-width:none}
+  .sign-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:center}
+  .sign-grid h1{font-size:clamp(2rem,4.6vw,3.7rem)}
+  .hero-photo{background:var(--white);border:4px solid var(--ink);padding:.6rem;box-shadow:7px 7px 0 var(--ink);transform:rotate(1.5deg)}
+  .hero-photo figure img{border:0;aspect-ratio:4/3}
+  .hero-photo .ph{border-width:2px}
+  .hero-photo figcaption{color:var(--ink-soft)}
+  .hero-cta{display:inline-block;margin-top:1.5rem;font-family:var(--head);font-weight:800;font-size:1.05rem;background:var(--ink);color:var(--sign);border:3px solid var(--ink);padding:.7rem 1.3rem;border-radius:var(--radius);cursor:pointer}
+  .hero-cta:hover{background:var(--white);color:var(--ink)}
+  .intro{border-left:8px solid var(--sign);padding-left:1.25rem;margin:0 0 .5rem}
+  .intro .lede{margin:0}
+  .section-label{font-family:var(--head);font-weight:900;font-size:1.6rem;margin:2.75rem 0 1rem}
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+  .jump{text-align:left;background:var(--white);border:3px solid var(--ink);border-top:10px solid var(--sign);border-radius:var(--radius);padding:1.1rem 1.2rem 1.3rem;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
+  .jump:nth-child(3n+2){border-top-color:var(--blue)}
+  .jump:nth-child(3n){border-top-color:var(--brick)}
+  .jump:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .jump b{font-family:var(--head);font-weight:900;font-size:1.3rem;display:block;margin-bottom:.3rem;line-height:1.15}
+  .jump span{font-size:1rem;color:var(--ink-soft)}
+  .photo-banner{position:relative;margin-top:3.5rem;aspect-ratio:21/8;min-height:190px;border:5px solid var(--ink);border-radius:var(--radius);background:repeating-linear-gradient(45deg,#e6e8e1,#e6e8e1 12px,#dfe2da 12px,#dfe2da 24px);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+  .photo-banner .b-hint{position:static;font-family:var(--head);font-weight:500;color:#5b6256;text-align:center;padding:1rem;margin:0}
+  .banner-credit{position:absolute;right:.7rem;bottom:.6rem;margin:0;font-size:.8rem;font-style:italic;color:#fff;background:rgba(20,24,31,.65);padding:.15rem .5rem;border-radius:3px;max-width:none}
+  .author-bar{margin-top:1rem;background:var(--ink);color:var(--white);border-top:6px solid var(--sign);border-radius:var(--radius);padding:1.1rem 1.5rem;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1.5rem}
+  .author-bar .a-name{font-family:var(--head);font-weight:900;font-size:1.5rem;margin:0}
+  .author-bar .a-course{font-family:var(--head);font-weight:500;font-size:1.1rem;color:var(--sign);margin:0}
+
+  /* Figures */
+  figure{margin:0}
+  .ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#e6e8e1,#e6e8e1 12px,#dfe2da 12px,#dfe2da 24px);border:2px dashed #9aa092;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:#5b6256;font-family:var(--head);font-weight:500;font-size:.95rem}
+  .ph code{display:block;margin-top:.35rem;font-size:.85rem;font-weight:500}
+  figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:2px solid var(--ink)}
+  figcaption{font-size:.95rem;line-height:1.45;margin-top:.55rem;color:var(--ink-soft)}
+  figcaption .credit{display:block;font-style:italic;font-size:.88rem;margin-top:.15rem}
+
+  /* Profile pages (Rosa Parks, MLK) */
+  .profile-top{display:grid;grid-template-columns:minmax(220px,400px) 1fr;gap:2rem;align-items:start;margin-bottom:2.5rem}
+  .block{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;align-items:start;padding:1.75rem 0;border-top:3px solid var(--ink)}
+  .block.no-img{grid-template-columns:1fr}
+  .block h3{font-size:1.5rem}
+  .highlights{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:2rem 0}
+  .highlights h3{margin-bottom:.5rem}
+  .highlights ul{margin:0;padding-left:1.25rem}
+  .highlights li{margin:.35rem 0}
+  .takeaway{background:var(--sign);border:4px solid var(--ink);padding:1.25rem 1.5rem;margin-top:1rem;max-width:70ch}
+  .takeaway b{font-family:var(--head);font-weight:900}
+
+  /* Beyond the names */
+  .people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem;margin-top:2rem}
+  .pcard{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius);padding:1rem 1rem 1.25rem}
+  .pcard h3{margin:.9rem 0 .15rem;font-size:1.25rem}
+  .pcard .role{font-family:var(--head);font-weight:500;color:var(--blue);margin:0 0 .5rem;font-size:.95rem}
+  .pcard p{font-size:1rem;line-height:1.5;margin:0}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0 3rem}
+  .stat{background:var(--ink);color:var(--white);padding:1.25rem;border-radius:var(--radius);border-bottom:6px solid var(--sign)}
+  .stat .num{font-family:var(--head);font-weight:900;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;color:var(--sign)}
+  .stat .lab{font-family:var(--head);font-weight:800;margin-top:.35rem}
+  .stat .note{font-size:.95rem;color:#cfd4dc;margin:.25rem 0 0;line-height:1.4}
+
+  /* Slider */
+  .slider-bar{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+  .arrows{display:flex;gap:.5rem}
+  .arrow{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--white);font-size:1.4rem;cursor:pointer;line-height:1;font-family:var(--head);font-weight:900}
+  .arrow:hover{background:var(--sign)}
+  .track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .25rem 1.25rem;scrollbar-color:var(--ink) var(--line)}
+  .card{flex:0 0 min(340px,82%);scroll-snap-align:start;background:var(--white);border:3px solid var(--ink);border-radius:var(--radius);padding:1rem 1rem 1.25rem}
+  .card h3{margin:.9rem 0 .25rem;font-size:1.25rem}
+  .card .date{font-family:var(--head);font-weight:800;font-size:.9rem;color:var(--brick)}
+  .card p{font-size:1rem;line-height:1.5;margin:.4rem 0 0}
+  .card .impact{border-top:2px solid var(--line);margin-top:.7rem;padding-top:.6rem}
+  .card .impact b{font-family:var(--head);font-weight:800}
+
+  /* Timeline */
+  .timeline{list-style:none;margin:2rem 0 0;padding:0 0 0 1.75rem;border-left:5px solid var(--ink)}
+  .tl-item{position:relative;margin-bottom:1rem}
+  .tl-item::before{content:"";position:absolute;left:calc(-1.75rem - 12px);top:1.1rem;width:19px;height:19px;background:var(--sign);border:4px solid var(--ink);border-radius:50%}
+  .tl-item details{background:var(--white);border:3px solid var(--ink);border-radius:var(--radius)}
+  .tl-item summary{cursor:pointer;padding:.85rem 1.1rem;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline}
+  .tl-item summary::-webkit-details-marker{display:none}
+  .tl-item summary::after{content:"+";margin-left:auto;font-family:var(--head);font-weight:900;font-size:1.4rem}
+  .tl-item details[open] summary::after{content:"\2212"}
+  .tl-item .date{font-family:var(--head);font-weight:900;color:var(--brick);min-width:7ch}
+  .tl-item .ttl{font-family:var(--head);font-weight:800;font-size:1.2rem}
+  .tl-body{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;padding:0 1.1rem 1.25rem}
+  .tl-body.no-img{grid-template-columns:1fr}
+
+  /* Sources */
+  .sources{padding:0;list-style:none;margin:1.5rem 0 2.5rem}
+  .source{background:var(--white);border-left:8px solid var(--sign);padding:1rem 1.25rem;margin-bottom:1rem;border-radius:0 var(--radius) var(--radius) 0}
+  .source .cite{margin:0 0 .5rem;max-width:80ch;overflow-wrap:anywhere}
+  .source .why{margin:0;font-size:1rem;color:var(--ink-soft)}
+  .source h3{margin:0 0 .3rem;font-size:1.15rem}
+  .source .open{display:inline-block;margin-top:.5rem;font-family:var(--head);font-weight:800}
+  .source .nolink{display:inline-block;margin-top:.5rem;font-family:var(--head);font-size:.9rem;color:#7a8070}
+
+  footer{border-top:1px solid var(--line);padding:1.5rem 1.25rem;text-align:center;font-size:.95rem;color:var(--ink-soft)}
+
+  @media (max-width:760px){
+    .profile-top,.block,.tl-body{grid-template-columns:1fr}
+    .sign{box-shadow:6px 6px 0 var(--ink);margin-right:6px}
+    .sign-grid{grid-template-columns:1fr}
+    .hero-photo{transform:none;margin-right:7px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <nav class="tabs" role="tablist" aria-label="Site sections" id="tabs"></nav>
+  </div>
+</header>
+
+<main id="main"></main>
+<footer id="footer"></footer>
+
+<script>
+/* =====================================================================
+   YOUR CONTENT LIVES HERE. Edit the text between the quotation marks.
+   Headings that are questions are prompts from your outline: answer
+   them in your own words from your sources, or rewrite the headings.
+   ===================================================================== */
+const SITE = {
+
+  // ---------- Basics ----------
+  title: "The Fight for Equality: The Civil Rights Movement",
+  subtitle: "Explore how Rosa Parks, Martin Luther King Jr., and others helped African Americans fight for equality during the Civil Rights Movement.",
+  thesis: "Rosa Parks and Martin Luther King Jr. helped advance the Civil Rights Movement through their leadership and efforts to fight racial discrimination, bringing African Americans closer to equality.",
+  homeIntro: "I chose to explore the Civil Rights Movement and how it affected African Americans in the United States. I am especially interested in learning more about Martin Luther King Jr., Rosa Parks, and how they helped African Americans fight for equal rights through important events such as the Montgomery Bus Boycott, the Civil Rights Act of 1964, and the March on Washington. I remember learning about the Civil Rights Movement in high school and in this class. This website will explore more about these leaders, their contributions, and how the movement helped African Americans gain rights they had been denied.",
+  author: "Michael Tu",
+  course: "AFR 315K",
+
+  // Framed picture on the right side of the Home title box (example: MLK speaking to a crowd)
+  heroSide: {
+    image: "images/MLK.jpg",          // example: "images/mlk-speech.jpg"
+    alt: "Martin Luther King Jr. speaking at the March on Washington.",            // describe the photo for screen readers
+    caption: "Martin Luther King Jr. delivering his I Have a Dream speech during the March on Washington in 1963.",
+    credit: "NPR, 2010"
+  },
+
+  // Photo behind the big title on Home (leave "" for the plain yellow sign)
+  heroImage: "",        // example: "images/hero.jpg"
+  heroCredit: "",       // example: "Photo: Library of Congress, 1963"
+
+  // Picture banner at the very bottom of Home (picture only; your name and course sit in a separate bar below it)
+  bottomImage: "images/homepage.jpg",      // example: "images/bottom.jpg"
+  bottomAlt: "Civil Rights Movement poster about voting rights and police brutality.",        // short description of the banner photo
+  bottomCredit: "Etsy, Civil Rights Movement Photo Print",
+
+  // ---------- Rosa Parks and the Boycott ----------
+  rosa: {
+    focus: "Rosa Parks and the Montgomery Bus Boycott",
+    title: "Rosa Parks: The Spark of a Movement",
+    intro: "Rosa Parks played an important role in the Civil Rights Movement through her actions against bus segregation. Her refusal to give up her seat helped spark the Montgomery Bus Boycott, which brought the Black community together to fight for equal rights. Her actions also helped bring attention to the unfair treatment of African Americans and the need for change.",
+    image: "images/rosa_1.jpg", alt: "Rosa Parks sitting on a bus.", caption: "Rosa Parks sitting on a Montgomery bus.", credit: "History.com, 2009",
+    blocks: [
+      { heading: "Who was Rosa Parks?", text: "Rosa Parks was a civil rights activist who became known for refusing to give up her bus seat to a white passenger. She was also a member of the NAACP, where she worked to fight racial discrimination. Her actions helped inspire one of the most important events of the Civil Rights Movement.", image: "images/Rosa2.jpg", ratio: "480/360", alt: "Portrait of Rosa Parks.", caption: "A portrait of Rosa Parks, a civil rights activist.", credit: "African American Registry, 1913" },
+      { heading: "What was bus segregation like in Montgomery?", text: "During this time, Montgomery had laws that separated Black and white passengers on public buses. Black passengers were required to sit in the back and could be forced to give up their seats for white passengers. These unfair rules caused frustration in the Black community and led to growing efforts to end bus segregation.", image: "images/rosa1.jpg", alt: "Rosa Parks and the Montgomery Bus Boycott.", caption: "Rosa Parks became a key figure in the Montgomery Bus Boycott.", credit: "TheCollector, 2026" },
+      { heading: "What happened when she refused to give up her seat?", text: "On December 1, 1955, Rosa Parks refused to give up her seat to a white passenger. She was arrested and taken to jail for breaking the city's segregation laws. Her arrest helped lead to the Montgomery Bus Boycott, where thousands of African Americans stopped using the city's buses to protest segregation.", pos:"left", image: "images/rosa3.jpg", alt: "Rosa Parks standing next to a police officer.", caption: "Rosa Parks standing beside a police officer, remembered for her refusal to give up her bus seat.", credit: "VOA, 2015" },
+      { heading: "How did the community organize the boycott?", text: "The Black community worked together to organize the Montgomery Bus Boycott. Jo Ann Robinson and the Women's Political Council helped spread information about the boycott, while E. D. Nixon and other community leaders helped organize the movement. Many people walked and found other ways to travel instead of using the buses.", image: "images/rosa4.jpg", alt: "A group of young girls participating in the Montgomery Bus Boycott.", caption: "Members of the community supported the Montgomery Bus Boycott and helped organize the movement.", credit: "History.com, 2009" },
+      { heading: "How did lawyers challenge bus segregation in court?", text: "Civil rights lawyers challenged bus segregation through a court case called Browder v. Gayle. The lawyers argued that separating passengers by race on public buses was unconstitutional. In 1956, the court ruled that bus segregation was unconstitutional, and the Supreme Court later upheld the decision. This helped bring the Montgomery Bus Boycott to an end.", image: "images/rosa5.jpg", alt: "Rosa Parks arriving at circuit court in Montgomery, Alabama, on February 24, 1956.", caption: "Rosa Parks arrives at circuit court to be arraigned during the Montgomery Bus Boycott as lawyers challenged bus segregation through the legal system.", credit: "VOA, 2015" }
+    ],
+    highlightsTitle: "Major achievements",
+    highlights: [
+      "Rosa Parks's actions helped inspire the Montgomery Bus Boycott.",
+      "The boycott showed how the community could work together to fight segregation.",
+      "The Supreme Court upheld the ruling that bus segregation was unconstitutional, leading to the integration of Montgomery buses."
+    ],
+    takeaway: "Rosa Parks helped bring attention to the unfair treatment of African Americans and inspired people to stand up against segregation. Her actions helped start the Montgomery Bus Boycott, which showed how people working together could make a difference and bring change to society."
+  },
+
+  // ---------- Martin Luther King Jr. ----------
+  mlk: {
+    focus: "Martin Luther King Jr. and the March on Washington",
+    title: "Martin Luther King Jr.: Leading the Fight for Equality",
+    intro: "Martin Luther King Jr. was one of the most important leaders of the Civil Rights Movement. He helped bring people together to fight against segregation and racial discrimination through peaceful protests and speeches. His leadership during the Montgomery Bus Boycott and the March on Washington helped bring attention to the fight for equal rights.",
+    image: "images/mlk1.jpg", alt: "Martin Luther King Jr. speaking to marchers at the Lincoln Memorial.",
+    caption: "Martin Luther King Jr. delivers his famous I Have a Dream speech during the March on Washington on August 28, 1963.",
+    credit: "The Spokesman-Review (AP), 1963",
+    blocks: [
+      { heading: "Who was Martin Luther King Jr.?", text: "Martin Luther King Jr. was a civil rights leader who fought for equality and an end to racial segregation. He believed that people should be treated equally regardless of their race. He became known for his speeches, peaceful protests, and leadership during the Civil Rights Movement.", image: "images/MLK2.jpg", alt: "Martin Luther King Jr. speaking during the Civil Rights Movement.", caption: "Martin Luther King Jr., a civil rights leader.", credit: "CNN" },
+      { heading: "How did he become a leader during the boycott?", text: "After Rosa Parks was arrested, community leaders formed the Montgomery Improvement Association to organize the boycott. Martin Luther King Jr. was chosen as its president because he was a young minister who could help bring people together. His speeches and leadership helped keep the boycott going and brought national attention to the movement.", image: "images/MLK3.jpg", alt: "Martin Luther King Jr. speaking at a meeting with Rosa Parks seated in the front row.", caption: "Martin Luther King Jr. discusses plans for the Montgomery Bus Boycott on January 27, 1956.", credit: "CNN (Don Cravens/LIFE Images Collection/Getty Images), 1956" },
+      { heading: "What was his approach to fighting segregation?", text: "Martin Luther King Jr. believed in using peaceful protests and nonviolent actions to fight segregation. He encouraged people to stand up for their rights without using violence. He believed that people could bring change by working together and peacefully protesting unfair laws.", image: "images/MLK4.jpg", alt: "Martin Luther King Jr. holding hands with others during a march.", caption: "Martin Luther King Jr. used peaceful marches and nonviolent protests to fight segregation.", credit: "The King Center" },
+      { heading: "What was the purpose of the March on Washington?", text: "The March on Washington took place in 1963 to bring attention to the fight for civil rights, equal opportunities, and jobs for African Americans. Thousands of people gathered in Washington, D.C., to demand change and show their support for equality.", image: "images/MLK5.jpg", alt: "A large crowd gathered at the March on Washington.", caption: "Thousands of people gathered at the March on Washington to support civil rights and equality.", credit: "National Museum of African American History and Culture, 1963" },
+      { heading: "Why was the \"I Have a Dream\" speech so important?", text: "Martin Luther King Jr.'s \"I Have a Dream\" speech was important because it shared his vision of a future where everyone could live equally without being judged by their race. His speech inspired people across the country to continue fighting against racism and segregation.", image: "images/MLK6.jpg", alt: "Martin Luther King Jr. delivering his I Have a Dream speech.", caption: "Martin Luther King Jr. delivers his famous speech, calling for equality and an end to racism.", credit: "Magnetic Speaking" }
+    ],
+    highlightsTitle: "Major achievements",
+    highlights: [
+      "Helped lead the Montgomery Bus Boycott, which resulted in the integration of Montgomery's buses.",
+      "Helped create the Southern Christian Leadership Conference (SCLC) and became its first president.",
+      "Delivered the famous \"I Have a Dream\" speech during the 1963 March on Washington."
+    ],
+    takeaway: "Martin Luther King Jr. helped lead the Civil Rights Movement by bringing people together and encouraging them to fight for equality through peaceful protests. His speeches and leadership inspired people across the country and helped create lasting change."
+  },
+
+  // ---------- Beyond the Famous Names (supports your "individuals AND communities" argument) ----------
+  beyond: {
+    title: "Beyond the Famous Names",
+    intro: "The Civil Rights Movement was about more than just Rosa Parks and Martin Luther King Jr. Thousands of people helped make a difference by joining protests, organizing boycotts, and standing up against segregation. The leaders helped bring people together, but the movement would not have been possible without the support and actions of the community.",
+    people: [
+      { name: "Jo Ann Robinson", role: "Women's Political Council President and Boycott Organizer", text: "Jo Ann Robinson helped organize the Montgomery Bus Boycott after Rosa Parks was arrested. She helped create and distribute thousands of flyers telling people not to ride the buses. She also helped organize transportation for people who needed to get to work during the boycott.", image: "images/JAR.jpg", alt: "Portrait of Jo Ann Robinson.", caption: "Portrait of Jo Ann Robinson.", credit: "BlackPast.org, 2009" },
+      { name: "E.D. Nixon", role: "Civil Rights Activist and NAACP Leader", text: "E. D. Nixon was an important civil rights leader who helped organize the Montgomery Bus Boycott. He helped bail Rosa Parks out of jail and worked with other community leaders to start the Montgomery Improvement Association. He also fought for voting rights and equal treatment for African Americans.", image: "images/EDN.jpg", alt: "Portrait of E. D. Nixon.",caption: "Portrait of E. D. Nixon.", credit: "Encyclopedia of Alabama" },
+      { name: "A. Philip Randolph", role: "Labor Leader and Civil Rights Organizer", text: "A. Philip Randolph was a labor leader who fought for better working conditions and equal opportunities for African Americans. He founded the Brotherhood of Sleeping Car Porters, a union for Black railroad workers. He also helped organize the 1963 March on Washington, where thousands of people gathered to demand equal rights and jobs.", image: "images/APR.jpg", pos:"top",alt: "Portrait of A. Philip Randolph.", caption: "Portrait of A. Philip Randolph.", credit: "National Park Service" },
+      { name: "Bayard Rustin", role: "Civil Rights Activist and March Organizer", text: "Bayard Rustin helped organize peaceful protests and worked closely with Martin Luther King Jr. He helped plan the 1963 March on Washington alongside A. Philip Randolph. He played an important role in organizing the event and bringing thousands of people together to fight for equality.", image: "images/BR.jpg", alt: "Portrait of Bayard Rustin.", caption: "Portrait of Bayard Rustin.", credit: "Wikipedia" },
+      { name: "The community", role: "Thousands of everyday people", text: "Thousands of ordinary people helped keep the Civil Rights Movement going. They joined boycotts, attended marches, organized meetings, and helped spread information throughout their communities. Many people also walked long distances or found other ways to travel during the Montgomery Bus Boycott. The movement depended on everyone working together to fight for equal rights.", image: "images/community.jpg", alt: "A group of people participating in the Civil Rights Movement.", caption: "A group of people participating in the Civil Rights Movement.", credit: "Wikipedia" }
+    ]
+  },
+
+  // ---------- Achievements: stats + picture slider ----------
+  achievements: {
+    title: "Achievements: Turning Activism Into Change",
+    intro: "The Civil Rights Movement helped bring change through protests, boycotts, and marches. These actions helped end segregation and gave African Americans more rights and equal opportunities.",
+    statsTitle: "By the numbers",
+    stats: [
+      { value: "381", label: "Days", note: "Length of the Montgomery Bus Boycott" },
+      { value: "250,000", label: "People", note: "Approximate size of the March on Washington" },
+      { value: "1964", label: "Civil Rights Act", note: "Year it became law" },
+      { value: "1965", label: "Voting Rights Act", note: "Year it became law" }
+    ],
+    sliderTitle: "Milestones",
+    sliderHint: "Swipe or use the arrows to move through the movement.",
+    slides: [
+      { title: "Montgomery bus segregation ruled unconstitutional", date: "1956", text: "The Supreme Court ruled that segregation on public buses was unconstitutional. This decision came after civil rights lawyers challenged the segregation laws in Montgomery.", impact: "How did this affect African Americans? African Americans no longer had to sit in separate sections on Montgomery buses. It was an important victory in the fight against segregation.", image: "images/news.jpg", alt: "Newspaper headline about the Supreme Court ruling on bus segregation.", caption: "Newspaper headline about the Supreme Court ruling on bus segregation.", credit: "Rosa Parks Museum, Instagram, 1956" },
+      { title: "March on Washington", date: "1963", text: "Thousands of people gathered in Washington, D.C., to protest for civil rights, equal opportunities, and better jobs. Martin Luther King Jr. delivered his famous \"I Have a Dream\" speech.", impact: "How did this affect African Americans? The march brought national attention to the fight for equality. It helped build support for laws that protected civil rights.", image: "images/MoW.jpg", alt: "A crowd gathered during the March on Washington.", caption: "A crowd gathered during the March on Washington.", credit: "Axios" },
+      { title: "Civil Rights Act", date: "1964", text: "The Civil Rights Act made discrimination based on race, color, religion, sex, or national origin illegal. It also banned segregation in public places.", impact: "How did this affect African Americans? African Americans gained stronger legal protection against discrimination. They could also access public places without being separated by race.", image: "images/CRA.jpg", alt: "Newspaper showing the Civil Rights Act of 1964.", caption: "Newspaper showing the Civil Rights Act of 1964.", credit: "Teen Think Tank Project" },
+      { title: "Voting Rights Act", date: "1965", text: "The Voting Rights Act protected African Americans' right to vote. It banned unfair rules like literacy tests that were used to stop Black people from voting.", impact: "How did this affect African Americans? More African Americans were able to register to vote and take part in elections. This gave them a stronger voice in their communities and government.", image: "images/VRA.jpg", pos:"bottom",alt: "President Lyndon B. Johnson signing the Voting Rights Act of 1965.", caption: "President Lyndon B. Johnson signing the Voting Rights Act of 1965.", credit: "Rep. Cuellar, Instagram" }
+    ],
+    challengesTitle: "What challenges remained?",
+    challenges: "Even after these laws were passed, African Americans still faced racism and unfair treatment. Many people still experienced discrimination in schools, jobs, and everyday life. Some also faced violence for standing up for their rights. Even though things had improved, there was still more work to be done to achieve equality."
+  },
+
+  // ---------- Timeline (click a row to open it) ----------
+  timeline: {
+    title: "Timeline",
+    intro: "Click an event to open it.",
+    items: [
+      { date: "December 1, 1955", title: "Rosa Parks's arrest", text: "Rosa Parks was arrested after refusing to give up her seat to a white passenger on a Montgomery bus. Her arrest helped spark the Montgomery Bus Boycott."},
+      { date: "December 5, 1955", title: "Montgomery Bus Boycott", text: "Thousands of African Americans stopped riding city buses to protest segregation. Many people walked or shared rides instead. The boycott lasted 381 days and helped end bus segregation."},
+      { date: "June 5, 1956", title: "Browder v. Gayle", text: "A federal court ruled that segregation on public buses was unconstitutional. The Supreme Court later upheld the decision, helping bring the boycott to an end."},
+      { date: "August 28, 1963", title: "March on Washington", text: "Thousands of people gathered in Washington, D.C., to demand equal rights and better opportunities for African Americans. Martin Luther King Jr. delivered his famous \"I Have a Dream\" speech."},
+      { date: "July 2, 1964", title: "Civil Rights Act", text: "President Lyndon B. Johnson signed the Civil Rights Act into law. It banned discrimination based on race and made segregation in public places illegal."},
+      { date: "August 6, 1965", title: "Voting Rights Act", text: "President Lyndon B. Johnson signed the Voting Rights Act into law. It protected African Americans' right to vote and helped stop unfair rules that prevented them from voting."}
+    ]
+  },
+
+  // ---------- Sources ----------
+  primaryTitle: "Primary sources",
+  primary: [
+    { title: "Rosa Parks's account of the boycott", note: "This shows Rosa Parks's perspective on the Montgomery Bus Boycott and why it was important.", url: "https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/the-bus-boycott/" },
+    { title: "\"I Have a Dream\" speech (excerpts)", note: "This shows Martin Luther King Jr.'s message about equality and ending racism.", url: "https://www.archives.gov/files/social-media/transcripts/transcript-march-pt3-of-3-2602934.pdf" },
+    { title: "Photographs from the March on Washington", note: "These photographs show the large number of people who gathered to support civil rights.", url: "https://www.loc.gov/item/2021640334/" },
+    { title: "The Civil Rights Act of 1964", note: "This document shows the law passed to end segregation and discrimination.", url: "https://www.archives.gov/milestone-documents/civil-rights-act" }
+  ],
+  bibTitle: "Annotated bibliography",
+  sources: [
+    { cite: "Civil Rights Movement Slides, Week 12."},
+    { cite: "Jarrett, Vernon. \"Alabama marks 'the quiet storm': City celebrates the 40th anniversary of the beginning of the civil rights movement, Rosa Parks.\" Chicago Defender (Daily Edition), 05 Dec. 1995, pp. *. ProQuest, https://ezproxy.lib.utexas.edu/login?url=https://www.proquest.com/newspapers/alabama-marks-quiet-storm/docview/2554478548/se-2."},
+    { cite: "Branch, Taylor. \"The Civil Rights Movement.\" Gilder Lehrman Institute of American History, 2026, www.gilderlehrman.org/history-resources/essays/civil-rights-movement. Accessed 14 Nov. 2026."},
+    { cite: "\"Law Forward.\" Law Forward, Dec. 2022, www.lawforward.org/celebrating-rosa-parks-and-reflecting-on-the-limits-of-litigation/. Accessed 14 Nov. 2026."},
+    { cite: "The Gilder Lehrman Institute of American History. \"'I Have a Dream' Speech by the Rev. Martin Luther King Jr. at the 'March on Washington,' 1963 (Excerpts).\" 2014, www.gilderlehrman.org/sites/default/files/inline-pdfs/king.dreamspeech.excerpts.pdf. Accessed 14 Nov. 2026."}
+  ],
+
+  // ---------- Tabs (rename freely; keep the ids) ----------
+  tabs: [
+    { id: "home", label: "Home" },
+    { id: "rosa", label: "Rosa Parks" },
+    { id: "mlk", label: "Martin Luther King Jr." },
+    { id: "beyond", label: "Beyond the Names" },
+    { id: "achievements", label: "Achievements" },
+    { id: "timeline", label: "Timeline" },
+    { id: "sources", label: "Sources" }
+  ]
+};
+
+/* =====================================================================
+   CODE BELOW BUILDS THE PAGE FROM YOUR CONTENT. You shouldn't need to
+   change anything below this line.
+   ===================================================================== */
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function figure(item){
+  let fitStyle = "";
+  if (item.ratio) fitStyle = ` style="aspect-ratio:${esc(item.ratio)}"`;
+  else if (item.fit === "contain") fitStyle = ' style="object-fit:contain;background:#e6e8e1"';
+  else if (item.fit === "whole") fitStyle = ' style="aspect-ratio:auto;height:auto"';
+  else if (item.pos) fitStyle = ` style="object-position:${esc(item.pos)}"`;
+  const media = item.image
+    ? `<img src="${esc(item.image)}" alt="${esc(item.alt || item.caption || "")}" loading="lazy"${fitStyle}>`
+    : `<div class="ph" role="img" aria-label="Image placeholder"><div>Add your image<code>images/your-photo.jpg</code></div></div>`;
+  const cap = (item.caption || item.credit)
+    ? `<figcaption>${esc(item.caption)}${item.credit ? `<span class="credit">${esc(item.credit)}</span>` : ""}</figcaption>` : "";
+  return `<figure>${media}${cap}</figure>`;
+}
+
+function profile(p){
+  return `
+    <span class="focus">${esc(p.focus)}</span>
+    <h2>${esc(p.title)}</h2>
+    <div class="profile-top">
+      ${figure(p)}
+      <p class="lede">${esc(p.intro)}</p>
+    </div>
+    ${p.blocks.map(b => `
+      <section class="block">
+        <div><h3>${esc(b.heading)}</h3><p>${esc(b.text)}</p></div>
+        ${figure(b)}
+      </section>`).join("")}
+    <div class="highlights">
+      <h3>${esc(p.highlightsTitle)}</h3>
+      <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+    </div>
+    <div class="takeaway"><b>Main takeaway.</b> ${esc(p.takeaway)}</div>`;
+}
+
+const panels = {
+  home: () => {
+    const bg = (u, dark) => `background-image:${dark ? "linear-gradient(rgba(20,24,31,.6),rgba(20,24,31,.6))," : ""}url('${esc(encodeURI(u))}')`;
+    const heroPhoto = !!SITE.heroImage, botPhoto = !!SITE.bottomImage;
+    const first = SITE.tabs.find(t => t.id !== "home");
+    return `
+    <div class="sign${heroPhoto ? " has-photo" : ""}"${heroPhoto ? ` style="${bg(SITE.heroImage, true)}"` : ""}>
+      <div class="sign-grid">
+        <div>
+          <h1>${esc(SITE.title)}</h1>
+          <p class="subtitle">${esc(SITE.subtitle)}</p>
+          <p class="thesis"><strong>My argument:</strong> ${esc(SITE.thesis)}</p>
+          ${first ? `<button class="hero-cta" data-go="${esc(first.id)}">Start exploring</button>` : ""}
+        </div>
+        <div class="hero-photo">${figure(SITE.heroSide)}</div>
+      </div>
+      ${heroPhoto && SITE.heroCredit ? `<p class="hero-credit">${esc(SITE.heroCredit)}</p>` : ""}
+    </div>
+    <div class="intro"><p class="lede">${esc(SITE.homeIntro)}</p></div>
+    <h2 class="section-label">Explore the project</h2>
+    <div class="home-grid">
+      ${SITE.tabs.filter(t => t.id !== "home").map(t =>
+        `<button class="jump" data-go="${esc(t.id)}"><b>${esc(t.label)}</b><span>${jumpText(t.id)}</span></button>`).join("")}
+    </div>
+    <div class="photo-banner"${botPhoto ? ` style="${bg(SITE.bottomImage, false)}" role="img" aria-label="${esc(SITE.bottomAlt || "Banner photo")}"` : ""}>
+      ${botPhoto ? "" : `<p class="b-hint">Your banner photo goes here.<br>Set bottomImage in the SITE block.</p>`}
+      ${botPhoto && SITE.bottomCredit ? `<p class="banner-credit">${esc(SITE.bottomCredit)}</p>` : ""}
+    </div>
+    <div class="author-bar">
+      <p class="a-name">${esc(SITE.author)}</p>
+      <p class="a-course">${esc(SITE.course)}</p>
+    </div>`;
+  },
+
+  rosa: () => profile(SITE.rosa),
+  mlk: () => profile(SITE.mlk),
+
+  beyond: () => `
+    <h2>${esc(SITE.beyond.title)}</h2>
+    <p class="lede">${esc(SITE.beyond.intro)}</p>
+    <div class="people-grid">
+      ${SITE.beyond.people.map(p => `
+        <article class="pcard">
+          ${figure(p)}
+          <h3>${esc(p.name)}</h3>
+          <p class="role">${esc(p.role)}</p>
+          <p>${esc(p.text)}</p>
+        </article>`).join("")}
+    </div>`,
+
+  achievements: () => {
+    const a = SITE.achievements;
+    return `
+    <h2>${esc(a.title)}</h2>
+    <p class="lede">${esc(a.intro)}</p>
+    <h3 style="margin-top:2rem">${esc(a.statsTitle)}</h3>
+    <div class="stats">
+      ${a.stats.map(s => `
+        <div class="stat">
+          <div class="num">${esc(s.value)}</div>
+          <div class="lab">${esc(s.label)}</div>
+          <p class="note">${esc(s.note)}</p>
+        </div>`).join("")}
+    </div>
+    <div class="slider-bar">
+      <div>
+        <h3 style="margin-bottom:.2rem">${esc(a.sliderTitle)}</h3>
+        <p style="margin:0">${esc(a.sliderHint)}</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous milestone">&larr;</button>
+        <button class="arrow" id="next" aria-label="Next milestone">&rarr;</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Milestones, scroll horizontally">
+      ${a.slides.map(s => `
+        <article class="card">
+          ${figure(s)}
+          <h3>${esc(s.title)}</h3>
+          <span class="date">${esc(s.date)}</span>
+          <p>${esc(s.text)}</p>
+          <p class="impact"><b>Impact:</b> ${esc(s.impact)}</p>
+        </article>`).join("")}
+    </div>
+    <h3 style="margin-top:2rem">${esc(a.challengesTitle)}</h3>
+    <p>${esc(a.challenges)}</p>`;
+  },
+
+  timeline: () => `
+    <h2>${esc(SITE.timeline.title)}</h2>
+    <p class="lede">${esc(SITE.timeline.intro)}</p>
+    <ol class="timeline">
+      ${SITE.timeline.items.map((t, i) => `
+        <li class="tl-item">
+          <details${i === 0 ? " open" : ""}>
+            <summary><span class="date">${esc(t.date)}</span><span class="ttl">${esc(t.title)}</span></summary>
+            <div class="tl-body${t.image ? "" : " no-img"}">
+              <p>${esc(t.text)}</p>
+              ${t.image ? figure(t) : ""}
+            </div>
+          </details>
+        </li>`).join("")}
+    </ol>`,
+
+  sources: () => `
+    <h2>${esc(SITE.primaryTitle)}</h2>
+    <p class="lede">${esc(SITE.primaryIntro)}</p>
+    <ul class="sources">
+      ${SITE.primary.map(s => `
+        <li class="source">
+          <h3>${esc(s.title)}</h3>
+          <p class="why">${esc(s.note)}</p>
+          ${s.url
+            ? `<a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">Open this source (new tab)</a>`
+            : `<span class="nolink">Link coming soon</span>`}
+        </li>`).join("")}
+    </ul>
+    <h2>${esc(SITE.bibTitle)}</h2>
+    <ul class="sources">
+      ${SITE.sources.map(s => `
+        <li class="source">
+          <p class="cite">${esc(s.cite)}</p>
+          <p class="why">${esc(s.why)}</p>
+        </li>`).join("")}
+    </ul>`
+};
+
+function jumpText(id){
+  return ({
+    rosa: "The spark and the boycott",
+    mlk: "Leadership and the March on Washington",
+    beyond: "The organizers and communities",
+    achievements: "Numbers and a milestone slider",
+    timeline: "Key events in order",
+    sources: "Primary sources and my research"
+  })[id] || "";
+}
+
+function build(){
+  document.getElementById("footer").textContent = `${SITE.author} | ${SITE.course}`;
+
+  const tabsEl = document.getElementById("tabs");
+  const main = document.getElementById("main");
+
+  tabsEl.innerHTML = SITE.tabs.map(t =>
+    `<button class="tab" role="tab" id="tab-${esc(t.id)}" aria-controls="panel-${esc(t.id)}" data-id="${esc(t.id)}">${esc(t.label)}</button>`).join("");
+
+  main.innerHTML = SITE.tabs.map(t =>
+    `<section class="panel" role="tabpanel" id="panel-${esc(t.id)}" aria-labelledby="tab-${esc(t.id)}" tabindex="-1">${panels[t.id] ? panels[t.id]() : ""}</section>`).join("");
+
+  tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) show(b.dataset.id, true); });
+  main.addEventListener("click", e => { const j = e.target.closest("[data-go]"); if (j) show(j.dataset.go, true); });
+  tabsEl.addEventListener("keydown", e => {
+    if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    const ids = SITE.tabs.map(t => t.id);
+    const cur = ids.indexOf(document.querySelector(".tab[aria-selected='true']").dataset.id);
+    const next = ids[(cur + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+    show(next, true);
+    document.getElementById("tab-" + next).focus();
+  });
+
+  const prev = document.getElementById("prev"), next = document.getElementById("next"), track = document.getElementById("track");
+  if (track){
+    const step = () => (track.querySelector(".card")?.offsetWidth || 300) + 20;
+    prev.onclick = () => track.scrollBy({left: -step(), behavior: "smooth"});
+    next.onclick = () => track.scrollBy({left: step(), behavior: "smooth"});
+  }
+
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+  show(location.hash.slice(1), false);
+}
+
+function show(id, updateHash){
+  const valid = SITE.tabs.some(t => t.id === id) ? id : SITE.tabs[0].id;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.id === valid)));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + valid));
+  if (updateHash){
+    try { history.replaceState(null, "", "#" + valid); } catch(e){}
+    window.scrollTo({top: 0});
+  }
+}
+
+build();
+</script>
+</body>
+</html>
